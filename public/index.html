@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Auto King</title>
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="css/styles.css" />
+    <!-- Google Fonts: Inter -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Favicon -->
+    <link rel="icon" href="/assets/img/crown.png" type="image/png" />
+
+    <!-- Duplicate stylesheet link, consider removing one -->
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <!-- Site header with brand link -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">Auto King</a>
+      </div>
+    </header>
+
+    <!-- Main hero section with search functionality -->
+    <main class="hero">
+      <div class="container hero-inner">
+        <!-- Search card container -->
+        <section class="search-card" aria-labelledby="search-title">
+          <h1 id="search-title">Find the perfect vehicle</h1>
+          <p class="lead">
+            Search by brand, model, or year within our 6 trusted brands to find
+            exactly what you need.
+          </p>
+
+          <!-- Search form -->
+          <form id="mainSearch" class="search-form" onsubmit="return false;">
+            <input
+              id="searchInput"
+              name="q"
+              type="search"
+              placeholder="e.g. BMW, Toyota, 2018"
+              aria-label="Search vehicles"
+            />
+            <button id="searchBtn" class="btn" type="submit">Search</button>
+          </form>
+
+          <!-- Brand links -->
+          <div class="brand-logos" aria-label="Available brands">
+            <a href="./chrysler.html" class="brand-logo" title="Chrysler">
+              <span class="logo-fallback">Chrysler</span>
+            </a>
+            <a href="./mercedes.html" class="brand-logo" title="Mercedes-Benz">
+              <span class="logo-fallback">Mercedes</span>
+            </a>
+            <a href="./kia.html" class="brand-logo" title="Kia">
+              <span class="logo-fallback">Kia</span>
+            </a>
+            <a href="./toyota.html" class="brand-logo" title="Toyota">
+              <span class="logo-fallback">Toyota</span>
+            </a>
+            <a href="./mitsubishi.html" class="brand-logo" title="Mitsubishi">
+              <span class="logo-fallback">Mitsubishi</span>
+            </a>
+            <a href="./bmw.html" class="brand-logo" title="BMW">
+              <span class="logo-fallback">BMW</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer with dynamic year -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> Auto King · All rights reserved</p>
+      </div>
+    </footer>
+
+    <!-- Inline script for current year and search redirect -->
+    <script>
+      // Set current year dynamically in footer
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Search button click redirects to /search.html with query param
+      document.getElementById("searchBtn").addEventListener("click", () => {
+        const q = document.getElementById("searchInput").value.trim();
+        const url = "/search.html" + (q ? "?q=" + encodeURIComponent(q) : "");
+        window.location.href = url;
+      });
+    </script>
+  </body>
+</html>
